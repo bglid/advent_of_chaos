@@ -1,0 +1,15 @@
+*
+!.gitignore
+
+# TODO - Update each day with more specific white list when 
+# programming language is known. Igore at high level for now
+!day_*/
+!day_*/**
+
+# nix devenv 
+!*.nix
+!flake.lock
+
+# docs
+!*.md
+!LICENSE
