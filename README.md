@@ -29,7 +29,21 @@ OCaml, Rust, C, C++, Python, Lua, Zig, Go, Common Lisp, Elixir, Haskell, & Prolo
 | 11  |                                                         | ??? |
 | 12  |                                                         | ??? |
 
+- - -
 
 ### Setup
 
 I'll be also using this as an opportunity to try out Nix flakes. 
+
+The setup in [flake.nix](./flake.nix) allows for quickly dropping into language-specific Nix dev shells. 
+
+If you're not familiar, each Nix dev shell is essentially an isolated environment. Each of these dev shells contain the tools required to compile/run code in that language, all without downloading the toolchain to your device. 
+
+##### Example
+```zsh
+# example loading OCaml dev shell to do day x in OCaml
+$ nix develop .#ocaml
+(nix:ocaml-env) $
+```
+
+In certain cases here, such as `Go`, the devshell even contains LSP, formatting, & linting tools that can be exposed to a Neovim config to pick up without downloading them.
