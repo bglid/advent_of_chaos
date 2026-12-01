@@ -10,7 +10,7 @@ I always thought it AoC in a new daily language would make for a fun challenge a
 ### Languages
 
 I'll be choosing from the following list of languages (not in order):
-OCaml, Rust, C, C++, Python, Lua, Zig, Go, Common Lisp, Elixir, Haskell, & Prolog.
+OCaml, Rust, C, C++, Python, Lua, Zig, Go, Common Lisp, Elixir, Haskell, & Verilog.
 
 - - -
 
