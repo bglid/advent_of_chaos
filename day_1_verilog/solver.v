@@ -1,6 +1,7 @@
 module histogram (
-    input wire [15:0] file_input[3000],
-    input wire [31:0] n,
+    input wire [15:0] file_input,
+    input wire valid,
+    input wire input_done,
     input clk,
     input reset,
     input wire [15:0] read_addr,
@@ -10,7 +11,7 @@ module histogram (
 
   reg [15:0] histogram[65536];
   integer i;
-  reg [31:0] idx;
+  reg [15:0] idx;
 
   // using a clock edge tto update the histogram
   always @(posedge clk) begin
@@ -20,15 +21,15 @@ module histogram (
         histogram[i] <= 0;
       end
 
-    end else if (idx < n) begin
-      histogram[file_input[idx]] <= histogram[file_input[idx]] + 1;
+    end else if (!input_done && valid) begin
+      histogram[file_input] <= histogram[file_input] + 1;
       idx <= idx + 1;
     end
 
   end
 
   assign read_count = histogram[read_addr];
-  assign res = !reset && (idx == n);
+  assign res = !reset && (input_done == 1);
 
 
 endmodule
@@ -92,9 +93,11 @@ module solver (
       end else if (read_count > count_max3) begin
         count_max3 <= read_count;
         max3 <= read_addr;
-      end  // looking at min
+      end
 
-      if (read_count != 0) begin  // needs to be greater than 0 at least
+      // looking at min
+      // needs to be greater than 0 at least
+      if (read_count != 0) begin
         if (read_count < count_min1) begin
           count_min3 <= count_min2;
           count_min2 <= count_min1;
@@ -121,7 +124,6 @@ module solver (
       if (read_addr == 16'hFFFF) begin
         done <= 1;
       end else begin
-        // next addr...
         read_addr <= read_addr + 1;
       end
 
