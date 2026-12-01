@@ -78,8 +78,11 @@
           haskell-language-server
           ormolu
         ];
-        prolog = mkDevShell "prolog" [
-          swi-prolog
+        verilog = mkDevShell "verilog" [
+          iverilog
+          verilator
+          gtkwave
+          gnumake
         ];
       };
     };
