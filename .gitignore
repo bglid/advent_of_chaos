@@ -9,6 +9,8 @@
 !day_2_cpp/
 !day_2_cpp/*.txt
 !day_2_cpp/*.cpp
+!day_2_cpp/*.hpp
+!day_2_cpp/*.md
 
 # for quick copying...
 # !day_*/

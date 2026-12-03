@@ -18,7 +18,7 @@ OCaml, Rust, C, C++, Python, Lua, Zig, Go, Common Lisp, Elixir, Haskell, & Veril
 | Day | Language   | Used before? |
 | :-: | ---------- | :----------: |
 |  1  | [Verilog](./day_1_verilog/) |     No     |
-|  2  |            |     ???     |
+|  2  | [C++](./day_2_cpp/)           |     Yes     |
 |  3  |            |     ???     |
 |  4  |            |     ???     |
 |  5  |            |     ???     |
