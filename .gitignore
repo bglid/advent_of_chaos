@@ -12,6 +12,11 @@
 !day_2_cpp/*.hpp
 !day_2_cpp/*.md
 
+!day_3_zig/
+!day_3_zig/*.txt
+!day_3_zig/*.zig
+!day_3_zig/*.md
+
 # for quick copying...
 # !day_*/
 # !day_*/**
