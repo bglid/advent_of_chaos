@@ -22,6 +22,14 @@
 !day_4_lua/*.lua
 !day_4_lua/*.md
 
+# lfg
+!day_5_c/
+!day_5_c/Makefile
+!day_5_c/*.txt
+!day_5_c/*.c
+!day_5_c/*.h
+!day_5_c/*.md
+
 # for quick copying...
 # !day_*/
 # !day_*/**
