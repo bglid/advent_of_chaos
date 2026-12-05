@@ -20,7 +20,7 @@ OCaml, Rust, C, C++, Python, Lua, Zig, Go, Common Lisp, Elixir, Haskell, & Veril
 |  1  | [Verilog](./day_1_verilog/) |     No     |
 |  2  | [C++](./day_2_cpp/)           |     Yes     |
 |  3  | [Zig](./day_3_zig/)          |     No     |
-|  4  |            |     ???     |
+|  4  | [Lua](./day_4_lua/)            |     Yes |
 |  5  |            |     ???     |
 |  6  |            |     ???     |
 |  7  |            |     ???     |

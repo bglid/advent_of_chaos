@@ -17,6 +17,11 @@
 !day_3_zig/*.zig
 !day_3_zig/*.md
 
+!day_4_lua/
+!day_4_lua/*.txt
+!day_4_lua/*.lua
+!day_4_lua/*.md
+
 # for quick copying...
 # !day_*/
 # !day_*/**
