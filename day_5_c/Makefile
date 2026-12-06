@@ -1,8 +1,8 @@
 CC=gcc
-CFLAGS=-Wall -Wextra -std=c11 -pedantic
+CFLAGS=-Wall -Wextra -std=c11 -pedantic -g3 -Og
 SAN=-fsanitize=address,undefined -fno-omit-frame-pointer
 
-INPUTS=sample.txt input.txt
+INPUTS=sample.txt 
 
 .PHONY: test
 
