@@ -30,6 +30,12 @@
 !day_5_c/*.h
 !day_5_c/*.md
 
+# lfg
+!day_6_go/
+!day_6_go/*.txt
+!day_6_go/*.go
+!day_6_go/*.md
+
 # for quick copying...
 # !day_*/
 # !day_*/**
