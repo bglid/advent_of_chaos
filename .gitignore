@@ -32,6 +32,7 @@
 
 # lfg
 !day_6_go/
+!day_6_go/*.mod
 !day_6_go/*.txt
 !day_6_go/*.go
 !day_6_go/*.md

@@ -10,6 +10,11 @@ import (
 	"strings"
 )
 
+type Coord struct {
+	x int
+	y int
+}
+
 // graph! Imp notes for me :0
 // graph struct
 type Graph struct {
@@ -141,11 +146,55 @@ func (g *Graph) BFS(start int) []int {
 	return widest
 }
 
+func (g *Graph) BFSDistance(start int) map[int]int {
+	visited := set[int]{}
+	queue := Queue{start}
+	visited.add(start)
+	distances := map[int]int{start: 0}
+
+	for len(queue) > 0 {
+		vertex, something := queue.Dequeue()
+		if something == false {
+			break
+		}
+		// order = append(order, vertex)
+
+		for _, neighbor := range g.Neighbors(vertex) {
+			if !visited.has(neighbor) {
+				visited.add(neighbor)
+				queue.Enqueue(neighbor)
+				// updating the distance from our starting vert
+				distances[neighbor] = distances[vertex] + 1
+			}
+		}
+	}
+	return distances
+}
+
+// im dying
+func Reorient(coord Coord, orientation_opt int) Coord {
+	coord_opts := [8]Coord{
+		{coord.x, coord.y},
+		{-coord.x, coord.y},
+		{coord.x, -coord.y},
+		{-coord.x, -coord.y},
+		{coord.y, coord.x},
+		{-coord.y, coord.x},
+		{coord.y, -coord.x},
+		{-coord.y, -coord.x},
+	}
+	return coord_opts[orientation_opt]
+}
+
 func main() {
-	if len(os.Args) < 2 {
-		log.Fatal("Usage: go run sol.go <file>.txt")
+	if len(os.Args) < 3 {
+		log.Fatal("Usage: go run sol.go <file>.txt <id to find>")
 	}
 	filepath := os.Args[1]
+	id_arg, err := strconv.Atoi(os.Args[2])
+	if err != nil {
+		log.Fatal("Error reading in the file")
+	}
 
 	graph := NewGraph(false)
 
@@ -158,13 +207,9 @@ func main() {
 	reader := bufio.NewScanner(data)
 	idx := 0
 	for reader.Scan() {
-		// fmt.Printf("Line %d: %v\n", idx, reader.Text())
 		idx = idx + 1
 		v_str, remainder, _ := strings.Cut(reader.Text(), "-")
 		edges_str := strings.Split(remainder, ",")
-
-		// fmt.Printf("Line %d: %v\n", idx, v_str)
-		// fmt.Printf("edges %v\n", edges_str)
 
 		// converting to an int
 		v, err := strconv.Atoi(v_str)
@@ -190,22 +235,6 @@ func main() {
 		log.Fatal(err)
 	}
 
-	// fmt.Println(string(data))
-	// order_res1 := []int{}
-	// order_res2 := []int{}
-	// for i, v := range graph.VertsByDegree(2) {
-	// 	// fmt.Printf("Vertex %d -> %v\n", v, neighbors)
-	// 	// if graph.Degree(v) == 2 {
-	// 	// 	fmt.Printf("STarting BFS from %d\n", v)
-	// 	// 	order_res = graph.BFS(v)
-	// 	// 	break
-	// 	// }
-	// 	if i >= 2 {
-	// 		break
-	// 	}
-	// 	order_res = graph.BFS(v)
-	//
-	// }
 	corners := graph.VertsByDegree(2)
 	if len(corners) < 4 {
 		log.Fatal("need four corners")
@@ -221,9 +250,55 @@ func main() {
 		if slices.Contains(order_res2, v) &&
 			slices.Contains(order_res3, v) &&
 			slices.Contains(order_res4, v) {
-			fmt.Printf("Overlap: %d\n", v)
+			fmt.Printf("Pt.1: Overlap: %d\n", v)
 		}
 	}
 
-	// g := NewGraph(false)
+	// part2
+	distances1 := graph.BFSDistance(corners[0])
+	// grabbing adjacent corner
+	adj_corner := corners[1]
+	for _, corner := range corners[1:] {
+		if distances1[corner] < distances1[adj_corner] {
+			adj_corner = corner
+		}
+	}
+
+	distances2 := graph.BFSDistance(adj_corner)
+	width := distances1[adj_corner]
+
+	coords := map[int]Coord{}
+	for v := range graph.adj {
+		x := (distances1[v] - distances2[v] + width) / 2
+		y := distances1[v] - x
+
+		coords[v] = Coord{x: x, y: y}
+	}
+
+	id_1 := Coord{x: 47, y: 30}
+	id_2 := Coord{x: 29, y: 59}
+	id_3 := Coord{x: 56, y: 35}
+	// reorienting these coords before I go insane
+	for i := range 8 {
+		point1 := Reorient(coords[1], i)
+		point2 := Reorient(coords[2], i)
+		point3 := Reorient(coords[3], i)
+
+		// new dist to update other points to check
+		dx := id_1.x - point1.x
+		dy := id_1.y - point1.y
+
+		point2.x += dx
+		point2.y += dy
+
+		point3.x += dx
+		point3.y += dy
+
+		if point2 == id_2 && point3 == id_3 {
+			fmt.Printf("------\nHooray!\nId 2 coords: %v\nId 3 coords: %v\n", point2, point3)
+			pointx := Reorient(coords[id_arg], i)
+			id_x := Coord{x: pointx.x + dx, y: pointx.y + dy}
+			fmt.Printf("------\nHooray!\nId %d coords: %v\n-----", id_arg, id_x)
+		}
+	}
 }

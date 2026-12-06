@@ -22,7 +22,7 @@ OCaml, Rust, C, C++, Python, Lua, Zig, Go, Common Lisp, Elixir, Haskell, & Veril
 |  3  | [Zig](./day_3_zig/)          |     No     |
 |  4  | [Lua](./day_4_lua/)            |     Yes |
 |  5  |  [C](./day_5_c/)          |     Yes     |
-|  6  |            |     ???     |
+|  6  |  [Go](./day_6_go/)        |     No     |
 |  7  |            |     ???     |
 |  8  |            |     ???     |
 |  9  |            |     ???     |
