@@ -24,7 +24,7 @@ OCaml, Rust, C, C++, Python, Lua, Zig, Go, Common Lisp, Elixir, Haskell, & Veril
 |  5  |  [C](./day_5_c/)          |     Yes     | Y | Y |
 |  6  |  [Go](./day_6_go/)        |     No     | Y | Y |
 |  7  |  [Elixir](./day_7_elixir/)       |  No   | Y | N |
-|  8  |            |     ???     | | |
+|  8  |  [Python](./day_8_python/)          |     Yes     | Y | N |
 |  9  |            |     ???     | | |
 | 10 |            |     ???     | | |
 | 11 |            |     ???     | | |

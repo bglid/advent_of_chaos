@@ -41,6 +41,11 @@
 !day_7_elixir/*.exs
 !day_7_elixir/*.md
 
+!day_8_python/
+!day_8_python/*.txt
+!day_8_python/*.py
+!day_8_python/*.md
+
 # for quick copying...
 # !day_*/
 # !day_*/**
