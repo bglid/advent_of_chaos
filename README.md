@@ -15,20 +15,20 @@ OCaml, Rust, C, C++, Python, Lua, Zig, Go, Common Lisp, Elixir, Haskell, & Veril
 
 ---
 
-| Day | Language   | Used before? |
-| :-: | ---------- | :----------: |
-|  1  | [Verilog](./day_1_verilog/) |     No     |
-|  2  | [C++](./day_2_cpp/)           |     Yes     |
-|  3  | [Zig](./day_3_zig/)          |     No     |
-|  4  | [Lua](./day_4_lua/)            |     Yes |
-|  5  |  [C](./day_5_c/)          |     Yes     |
-|  6  |  [Go](./day_6_go/)        |     No     |
-|  7  |            |     ???     |
-|  8  |            |     ???     |
-|  9  |            |     ???     |
-| 10 |            |     ???     |
-| 11 |            |     ???     |
-| 12 |            |     ???     |
+| Day | Language   | Used before? | Pt1 | Pt2 |
+| :-: | ---------- | :----------: | :-: | :-: |
+|  1  | [Verilog](./day_1_verilog/) |     No     | Y | Y | 
+|  2  | [C++](./day_2_cpp/)           |     Yes     | Y | Y |
+|  3  | [Zig](./day_3_zig/)          |     No     | Y | Y |
+|  4  | [Lua](./day_4_lua/)            |     Yes | Y | Y |
+|  5  |  [C](./day_5_c/)          |     Yes     | Y | Y |
+|  6  |  [Go](./day_6_go/)        |     No     | Y | Y |
+|  7  |  [Elixir](./day_7_elixir/)       |  No   | Y | N |
+|  8  |            |     ???     | | |
+|  9  |            |     ???     | | |
+| 10 |            |     ???     | | |
+| 11 |            |     ???     | | |
+| 12 |            |     ???     | | |
 
 - - - 
 > [!NOTE]
