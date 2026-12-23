@@ -46,6 +46,11 @@
 !day_8_python/*.py
 !day_8_python/*.md
 
+!day_9_lisp/
+!day_9_lisp/*.txt
+!day_9_lisp/*.lisp
+!day_9_lisp/*.md
+
 # for quick copying...
 # !day_*/
 # !day_*/**
