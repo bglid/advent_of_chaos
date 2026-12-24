@@ -14,13 +14,10 @@ module MakeWeightedGraph (Vertex : Map.OrderedType) : sig
   val build_weighted_graph : (Vertex.t * Vertex.t * int) list -> int t
   val add_vertex : Vertex.t -> 'a t -> 'a t
   val add_edge : Vertex.t -> Vertex.t -> 'a -> 'a t -> 'a t
-  val remove_edge : Vertex.t -> Vertex.t -> 'a t -> 'a t
   val is_empty : 'a t -> bool
   val contains : Vertex.t -> 'a t -> bool
-  val has_edge : Vertex.t -> Vertex.t -> 'a t -> bool
   val weight : Vertex.t -> Vertex.t -> 'a t -> 'a
   val neighbors : Vertex.t -> 'a t -> Vertex.t list
-  val verticies : 'a t -> Vertex.t list
   val length : 'a t -> int
 end
 

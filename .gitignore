@@ -64,6 +64,11 @@
 !day_10_ocaml/*.mli
 !day_10_ocaml/*.md
 
+!day_11_haskell/
+!day_11_haskell/*.txt
+!day_11_haskell/*.hs
+!day_11_haskell/*.md
+
 # for quick copying...
 # !day_*/
 # !day_*/**

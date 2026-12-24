@@ -42,26 +42,6 @@ module MakeWeightedGraph (Vertex : Map.OrderedType) = struct
     else
       final_g
 
-  let remove_edge (u : Vertex.t) (v : Vertex.t) (graph : 'a t) : 'a t =
-    let map_to_rem = VertexMap.find u graph.adj in
-    let new_g =
-      {
-        adj = VertexMap.add u (VertexMap.remove v map_to_rem) graph.adj;
-        directed = graph.directed;
-      }
-    in
-    if not graph.directed then
-      let second_map_rem = VertexMap.find v new_g.adj in
-      {
-        adj = VertexMap.add v (VertexMap.remove u second_map_rem) new_g.adj;
-        directed = graph.directed;
-      }
-    else
-      new_g
-
-  let has_edge (u : Vertex.t) (v : Vertex.t) (graph : 'a t) : bool =
-    VertexMap.mem u graph.adj && VertexMap.mem v (VertexMap.find u graph.adj)
-
   (* Return the weight of the edge from u to v *)
   let weight (u : Vertex.t) (v : Vertex.t) (graph : 'a t) : 'a =
     VertexMap.find v (VertexMap.find u graph.adj)
@@ -71,11 +51,6 @@ module MakeWeightedGraph (Vertex : Map.OrderedType) = struct
       (fun key _ acc -> key :: acc)
       (VertexMap.find vertex graph.adj)
       []
-
-  let verticies (graph : 'a t) : Vertex.t list =
-    let map_list = VertexMap.bindings graph.adj in
-    (* then just getting the keys *)
-    List.map (fun (vert, _) -> vert) map_list
 
   let contains (vert : Vertex.t) (graph : 'a t) : bool =
     VertexMap.mem vert graph.adj
