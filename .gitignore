@@ -51,6 +51,19 @@
 !day_9_lisp/*.lisp
 !day_9_lisp/*.md
 
+!day_10_ocaml/
+!day_10_ocaml/*
+!day_10_ocaml/dune*
+!day_10_ocaml/bin/dune
+!day_10_ocaml/bin/*.ml
+!day_10_ocaml/lib/dune
+!day_10_ocaml/lib/*.ml
+!day_10_ocaml/lib/*.mli
+!day_10_ocaml/*.txt
+!day_10_ocaml/*.ml
+!day_10_ocaml/*.mli
+!day_10_ocaml/*.md
+
 # for quick copying...
 # !day_*/
 # !day_*/**
