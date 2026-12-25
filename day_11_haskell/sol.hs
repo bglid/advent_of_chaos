@@ -1,8 +1,5 @@
 module Main where
 
-import Control.Exception (handle)
-import Control.Monad (unless)
-import Data.Functor.Contravariant (Op (Op))
 import Data.Map qualified as Map
 import Distribution.Compat.Prelude qualified as Text.Read
 import System.IO
@@ -88,5 +85,4 @@ exec acc_map (Assign "acc" e Nothing) = Map.insert "acc" (eval_expr acc_map e) a
 exec acc_map (Assign "acc" e (Just cond)) =
   case eval_condition acc_map cond of
     True -> Map.insert "acc" (eval_expr acc_map e) acc_map
-    -- basically a noop
     False -> acc_map
