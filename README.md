@@ -27,7 +27,7 @@ OCaml, Rust, C, C++, Python, Lua, Zig, Go, Common Lisp, Elixir, Haskell, & Veril
 |  8  |  [Python](./day_8_python/)          |     Yes     | Y | N |
 |  9  |  [Common Lisp](./day_9_lisp/)        |     No | FAILED |
 | 10 |    [OCaml](./day_10_ocaml/)        |     Yes!     | Y | N |
-| 11 |            |     ???     | | |
+| 11 | [Haskell](./day_11_haskell/)           |     No     | Y | N |
 | 12 |            |     ???     | | |
 
 - - - 
